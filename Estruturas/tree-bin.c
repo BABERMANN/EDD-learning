@@ -92,4 +92,12 @@ int insert_right(t_node *node_father, char letra)
     return 1;
 }
 
+// RECURSAO
 
+int destroy_branch(t_node * node){
+    t_node * aux = node;
+    while(node != NULL){
+        node = node->esq;
+        free
+    }
+}
