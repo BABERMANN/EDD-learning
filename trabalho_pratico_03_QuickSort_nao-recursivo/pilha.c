@@ -1,67 +1,50 @@
 #include <stdlib.h>
 #include "pilha.h"
 
-struct t_stack {
-    int *data;
-    int top;
-    int capacity;
-};
-
-t_stack *stack_create(int capacity)
-{
-    if (capacity <= 0)
-        return NULL;
-
-    t_stack *stack = malloc(sizeof(t_stack));
-    if (stack == NULL)
-        return NULL;
-
-    stack->data = malloc(capacity * sizeof(int));
-    if (stack->data == NULL) {
+t_stack * create_stack(int maximo){
+    if (maximo <= 0) return NULL;
+    t_stack * stack = malloc(sizeof(t_stack));
+    if (stack == NULL) return NULL;
+    stack->max = maximo;
+    stack->pilha = malloc(sizeof(int) * stack->max);
+    if (stack->pilha == NULL){
         free(stack);
         return NULL;
     }
-
-    stack->top = 0;
-    stack->capacity = capacity;
+    stack->top_index = -1;
     return stack;
 }
 
-void stack_destroy(t_stack *stack)
-{
-    if (stack == NULL)
-        return;
-
-    free(stack->data);
+void destroy_stack(t_stack * stack){
+    if (stack == NULL) return;
+    free(stack->pilha);
     free(stack);
 }
 
-bool stack_is_empty(const t_stack *stack)
-{
-    return stack->top == 0;
+int is_full(t_stack * stack){
+    return stack->max == stack->top_index + 1;
 }
 
-bool stack_is_full(const t_stack *stack)
-{
-    return stack->top == stack->capacity;
+int is_empty(t_stack * stack){
+    return stack->top_index == -1;
 }
 
-bool stack_push(t_stack *stack, int value)
-{
-    if (stack_is_full(stack))
-        return false;
-
-    stack->data[stack->top] = value;
-    stack->top++;
-    return true;
+int push(t_stack * stack, int element){
+    if (is_full(stack)) return 0;
+    stack->top_index++;
+    stack->pilha[stack->top_index] = element;
+    return 1;
 }
 
-bool stack_pop(t_stack *stack, int *value)
-{
-    if (stack_is_empty(stack))
-        return false;
+int pop(t_stack * stack, int * removed_element){
+    if (is_empty(stack)) return 0;
+    *removed_element = stack->pilha[stack->top_index];
+    stack->top_index--;
+    return 1;
+}
 
-    stack->top--;
-    *value = stack->data[stack->top];
-    return true;
+int peek(t_stack * stack, int * topo){
+    if (is_empty(stack)) return 0;
+    *topo = stack->pilha[stack->top_index];
+    return 1;
 }
