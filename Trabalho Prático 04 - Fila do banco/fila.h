@@ -4,7 +4,7 @@
 #define NAME_SIZE 50
 
 typedef struct{
-    char name[NAME_SIZe];
+    char name[NAME_SIZE];
 }t_client;
 
 typedef struct{
